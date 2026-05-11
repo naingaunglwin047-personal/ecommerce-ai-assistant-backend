@@ -1,6 +1,7 @@
 import { DataSource, DataSourceOptions } from 'typeorm';
 import { Brand } from './modules/brands/entities/brands.entities';
 import * as dotenv from 'dotenv';
+import { Perfume } from './modules/perfumes/entities/perfume.entity';
 
 dotenv.config();
 
@@ -11,7 +12,7 @@ export const dataSourceOptions: DataSourceOptions = {
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  entities: [Brand], // For CLI, it's safer to use: [__dirname + '/**/*.entities{.ts,.js}']
+  entities: [Brand, Perfume], // For CLI, it's safer to use: [__dirname + '/**/*.entities{.ts,.js}']
   migrations: [__dirname + '/migrations/*{.ts,.js}'],
   synchronize: true, // Set to false in production and use migrations
 };

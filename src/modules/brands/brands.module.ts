@@ -6,5 +6,6 @@ import { BrandsRepository } from './brands.repository';
 @Module({
   controllers: [BrandsController],
   providers: [BrandsService, BrandsRepository],
+  exports:[BrandsService]
 })
 export class BrandsModule {}

@@ -1,28 +1,41 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, HttpException, UseFilters, Query } from '@nestjs/common';
 import { BrandsService } from './brands.service';
-import { CreateBrandDto } from './dtos/brand.dto';
+import { CreateBrandDto, FilterBrandDto } from './dtos/brand.dto';
 
 @Controller('brands')
 export class BrandsController {
   constructor(private readonly brandsService: BrandsService) {}
 
-  @Post()
-  create(@Body() createBrandDto: CreateBrandDto) {
-    return this.brandsService.create(createBrandDto);
+  @Post('create_brand')
+  async createBrand(@Body() createBrandDto: CreateBrandDto) {
+    return await this.brandsService.createBrand(createBrandDto);
   }
 
   @Get()
-  findAll() {
-    return this.brandsService.findAll();
+  async findAllBrands() {
+    return await this.brandsService.findAllBrands();
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.brandsService.findOne(+id);
+  @Get('find_by_brand_id/:id')
+  async findBrandById(@Param('id') id: string) {
+    return await this.brandsService.findBrandById(id);
   }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.brandsService.remove(+id);
+  @Get('filter_brand')
+  async filterBrands(@Query() filterDto: FilterBrandDto) {
+    return await this.brandsService.filterBrands(filterDto);
+  }
+
+  @Patch('update_brand/:id')
+  async updateBrand(
+    @Param('id') id: string,
+    @Body() updateBrandDto: Partial<CreateBrandDto>,
+  ) {
+    return await this.brandsService.updateBrandById(id, updateBrandDto);
+  }
+
+  @Delete('remove_brand/:id')
+  async removeBrand(@Param('id') id: string) {
+    return await this.brandsService.removeBrand(id);
   }
 }
