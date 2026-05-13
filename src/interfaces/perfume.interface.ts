@@ -1,6 +1,5 @@
 export interface PerfumeResponse {
   id: string;
-  brand_id: string;
   name: string;
   concentration: string;
   gender: string;

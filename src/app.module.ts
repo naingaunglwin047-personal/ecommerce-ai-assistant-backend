@@ -4,6 +4,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { dataSourceOptions } from './data-source';
 import { BrandsModule } from './modules/brands/brands.module';
 import { PerfumesModule } from './modules/perfumes/perfumes.module';
+import { UserModule } from './modules/user/user.module';
+
 
 @Module({
   imports: [
@@ -16,7 +18,8 @@ import { PerfumesModule } from './modules/perfumes/perfumes.module';
       }),
     }),
     BrandsModule,
-    PerfumesModule
+    PerfumesModule,
+    UserModule
   ],
 })
 export class AppModule {}

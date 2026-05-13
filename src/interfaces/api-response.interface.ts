@@ -5,3 +5,12 @@ export interface IApiResponse<T> {
   data: T;
   timestamp: string;
 }
+
+
+export interface IPaginatedResponse<T> extends IApiResponse<T> {
+  pagination: {
+    total: number;
+    offset: number;
+    limit: number;
+  };
+}

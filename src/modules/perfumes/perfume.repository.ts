@@ -1,8 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { DataSource, DeepPartial, ILike, Repository } from 'typeorm';
 import { Perfume } from './entities/perfume.entity';
 import { validate as isUuid } from 'uuid';
 import { CreatePerfumeDto, FilterPerfumeDto } from './dto/perfume-dto.dto';
+import { PaginationParamsDto } from 'src/dto/pagination-dto.dto';
 import { Brand } from '../brands/entities/brands.entities';
 
 @Injectable()
@@ -11,14 +12,28 @@ export class PerfumeRepository extends Repository<Perfume> {
     super(Perfume, dataSource.createEntityManager());
   }
 
-  async createPerfume(data: DeepPartial<CreatePerfumeDto>): Promise<Perfume> {
-    const perfume = this.create(data);
-    return await this.save(perfume);
+  async createPerfume(data: CreatePerfumeDto): Promise<Perfume> {
+    const perfume = this.create({
+      ...data,
+    });
+
+    const savedPerfume = await this.save(perfume);
+
+    const result = await this.findOne({
+      where: { id: savedPerfume.id } as any,
+      relations: ['brand'],
+    });
+
+    if (!result) throw new NotFoundException('Perfume not found after creation');
+    return result;
   }
 
-  async findAllPerfumes(): Promise<Perfume[]> {
-    return await this.find({
+  async findAllPerfumes(params: PaginationParamsDto): Promise<[Perfume[], number]> {
+    return await this.findAndCount({
       relations: ['brand'],
+      skip: params.offset,
+      take: params.limit,
+      order: { id: 'DESC' }
     });
   }
 
@@ -71,6 +86,10 @@ export class PerfumeRepository extends Repository<Perfume> {
     });
 
     return await query.getMany();
+  }
+
+  async deletePerfume(id: string): Promise<void> {
+    await this.delete(id);
   }
 
   // async findAllBrands(): Promise<Brand[]> {

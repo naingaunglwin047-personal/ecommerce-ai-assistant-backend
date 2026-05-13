@@ -1,13 +1,13 @@
 import {
   IsBoolean,
   IsEnum,
+  IsInt,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
   IsUUID,
 } from 'class-validator';
-import { Perfume } from '../entities/perfume.entity';
 import { Concentration } from 'src/enum/perfume-concentration.interface';
 import { Gender } from 'src/enum/gender.interface';
 import { Transform } from 'class-transformer';

@@ -6,11 +6,13 @@ import {
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
+  RelationId,
   UpdateDateColumn,
 } from 'typeorm';
 import { Brand } from 'src/modules/brands/entities/brands.entities';
 import { Concentration } from 'src/enum/perfume-concentration.interface';
 import { Gender } from 'src/enum/gender.interface';
+import { Exclude } from 'class-transformer';
 
 @Entity('perfumes')
 export class Perfume {
@@ -20,6 +22,9 @@ export class Perfume {
   @ManyToOne(() => Brand, (brand) => brand.perfumes)
   @JoinColumn({ name: 'brand_id' })
   brand!: Brand;
+
+  @Column({ name: 'brand_id', select: false })
+  brand_id!: string;
 
   @Column({ type: 'varchar', length: 255, unique: true, nullable: false })
   name!: string;
