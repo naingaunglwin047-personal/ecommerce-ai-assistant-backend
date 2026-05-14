@@ -1,12 +1,14 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, HttpException, UseFilters, Query } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, HttpException, UseFilters, Query, UseGuards } from '@nestjs/common';
 import { BrandsService } from './brands.service';
 import { CreateBrandDto, FilterBrandDto } from './dtos/brand.dto';
+import { JwtAuthGuard } from '../auth/jwt.guard';
 
 @Controller('brands')
 export class BrandsController {
   constructor(private readonly brandsService: BrandsService) {}
 
   @Post('create_brand')
+  @UseGuards(JwtAuthGuard)
   async createBrand(@Body() createBrandDto: CreateBrandDto) {
     return await this.brandsService.createBrand(createBrandDto);
   }

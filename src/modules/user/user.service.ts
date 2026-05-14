@@ -37,7 +37,7 @@ export class UserService {
     return {
       success: true,
       statusCode: 201,
-      message: 'user retrived successfully',
+      message: 'user retrieved successfully',
       data: user,
       timestamp: new Date().toISOString(),
     }

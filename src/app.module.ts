@@ -5,6 +5,8 @@ import { dataSourceOptions } from './data-source';
 import { BrandsModule } from './modules/brands/brands.module';
 import { PerfumesModule } from './modules/perfumes/perfumes.module';
 import { UserModule } from './modules/user/user.module';
+import { UserProfileModule } from './modules/user-profile/user-profile.module';
+import { AuthModule } from './modules/auth/auth.module';
 
 
 @Module({
@@ -19,7 +21,9 @@ import { UserModule } from './modules/user/user.module';
     }),
     BrandsModule,
     PerfumesModule,
-    UserModule
+    UserModule,
+    UserProfileModule,
+    AuthModule
   ],
 })
 export class AppModule {}

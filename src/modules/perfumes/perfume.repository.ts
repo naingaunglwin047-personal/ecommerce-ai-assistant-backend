@@ -91,44 +91,4 @@ export class PerfumeRepository extends Repository<Perfume> {
   async deletePerfume(id: string): Promise<void> {
     await this.delete(id);
   }
-
-  // async findAllBrands(): Promise<Brand[]> {
-  //   return this.find();
-  // }
-
-  // async findBrandById(id: string): Promise<Brand | null> {
-  //   return this.findOne({ where: { id } });
-  // }
-
-  // async filterBrands(name: string, origin_country: string, is_popular: boolean): Promise<Brand[]> {
-  //   const whereConditions: any = {};
-
-  //   if (name) {
-  //     whereConditions.name = ILike(`%${name}%`);
-  //   }
-
-  //   if (origin_country) {
-  //     whereConditions.origin_country = ILike(`%${origin_country}%`);
-  //   }
-
-  //   if (is_popular !== undefined) {
-  //     whereConditions.is_popular = is_popular;
-  //   }
-
-  //   return this.find({ where: whereConditions });
-  // }
-
-  // async updateBrand(id: string, data: Partial<Brand>): Promise<Brand | null> {
-  //   const brand = await this.preload({
-  //     id: id,
-  //     ...data,
-  //   });
-
-  //   if (!brand) return null;
-  //   return this.save(brand);
-  // }
-
-  // async removeBrand(id: string): Promise<void> {
-  //   await this.softDelete(id);
-  // }
 }

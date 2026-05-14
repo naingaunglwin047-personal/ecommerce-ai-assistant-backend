@@ -10,3 +10,13 @@ export interface ResponseUser {
   updated_at: Date;
   deleted_at: Date;
 }
+
+export interface AuthTokens {
+  access_token: string;
+  refresh_token: string;
+}
+
+export interface LoginResponse {
+  user: ResponseUser;
+  tokens: AuthTokens;
+}
